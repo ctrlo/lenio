@@ -417,7 +417,7 @@ sub report_count
         push @months, {
             task     => $item->get_column('count_task'),
             reactive => $item->get_column('count_reactive'),
-            month    => $month[$item->get_column('month')],
+            month    => $month[$item->get_column('month') - 1],
             year     => $item->get_column('year'),
         };
         $previous_org = $org;
