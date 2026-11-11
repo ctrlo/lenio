@@ -380,13 +380,14 @@ sub report_count
         select => [
             # Count service and reactive tickets - abstract literal SQL?
             { sum => \"IF(task_id IS NOT NULL, 1, 0)" },
-            { sum => \"IF(task_id IS NULL, 1, 0)" },
+            { sum => \"IF(task_id IS NULL AND parent_id IS NULL, 1, 0)" },
+            { sum => \"IF(task_id IS NULL AND parent_id IS NOT NULL, 1, 0)" },
             $self->dt_SQL_pluck({ -ident => '.created_at' }, 'year'),
             $self->dt_SQL_pluck({ -ident => '.created_at' }, 'month'),
             { max => 'site.name' },
             { max => 'org.name' },
         ],
-        as => [qw/count_task count_reactive year month site_name org_name/],
+        as => [qw/count_task count_reactive count_reactive_child year month site_name org_name/],
         join => {
             'site' => {
                 'org' => 'login_orgs'
@@ -417,6 +418,7 @@ sub report_count
         push @months, {
             task     => $item->get_column('count_task'),
             reactive => $item->get_column('count_reactive'),
+            children => $item->get_column('count_reactive_child'),
             month    => $month[$item->get_column('month') - 1],
             year     => $item->get_column('year'),
         };

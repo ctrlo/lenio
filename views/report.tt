@@ -17,6 +17,9 @@
             <th>
                 Reactive tickets
             </th>
+            <th>
+                Child tickets
+            </th>
         </tr>
         [% FOREACH month IN org.months %]
             <tr>
@@ -28,6 +31,9 @@
                 </td>
                 <td>
                     [% month.reactive | html %]
+                </td>
+                <td>
+                    [% month.children | html %]
                 </td>
             </tr>
         [% END %]
