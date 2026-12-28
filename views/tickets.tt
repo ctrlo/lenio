@@ -1,10 +1,10 @@
-<h3>Tickets[% IF task %] ([% task.name %])[% END %]</h3>
+<h3>Tickets[% IF task %] ([% task.name | html %])[% END %]</h3>
 
 <div class="btn-toolbar" role="toolbar">
 
     [% IF task %]
         <a href="/ticket/0?task_id=[% task.id %]&site_id=[% login.site.id %]"
-            class="btn btn-default" role="button">Create new ticket for [% task.name %]</a>
+            class="btn btn-default" role="button">Create new ticket for [% task.name | html %]</a>
     [% ELSE %]
         <a href="/ticket/0" class="btn btn-default" role="button">Create new reactive ticket</a>
     [% END %]

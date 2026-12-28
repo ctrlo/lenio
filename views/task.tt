@@ -269,7 +269,7 @@
 
             [% FOR adhoc IN adhocs %]
                 <tr>
-                    <td><a href="/ticket/[% adhoc.id %]">[% adhoc.name %]</a></td>
+                    <td><a href="/ticket/[% adhoc.id %]">[% adhoc.name | html %]</a></td>
                     <td>[% adhoc.cost_planned %]</td>
                     <td>[% adhoc.cost_actual %]</td>
                 </tr>
