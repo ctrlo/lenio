@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 package Lenio::Calendar;
 
+use HTML::Entities qw/encode_entities/;
 use Log::Report;
 use Moo;
 use MooX::Types::MooseLike::Base qw/:all/;
@@ -266,7 +267,7 @@ sub checks
                     if $unit eq 'months' && $dt->day_of_week == 6;
                 push @calendar, {
                     id          => 'check'.$check->site_task->task->id,
-                    title       => $check->site_task->task->name,
+                    title       => encode_entities($check->site_task->task->name),
                     url         => "/check/".$check->site_task->task->id,
                     start       => _round_to_day($dt)->epoch * 1000,
                     end         => _round_to_day($dt)->epoch * 1000,
@@ -293,7 +294,7 @@ sub checks
                     if $unit eq 'months' && $clone->day_of_week == 6;
                 push @calendar, {
                     id          => 'check'.$check->site_task->task->id,
-                    title       => $check->site_task->task->name,
+                    title       => encode_entities($check->site_task->task->name),
                     url         => "/check/".$check->site_task->task->id,
                     start       => _round_to_day($clone)->epoch * 1000,
                     end         => _round_to_day($clone)->epoch * 1000,
@@ -314,7 +315,7 @@ sub checks
             if $unit eq 'months' && $ctime->day_of_week == 6;
         my $c = {
             id          => 'check'.$check->site_task->task->id,
-            title       => $check->site_task->task->name,
+            title       => encode_entities($check->site_task->task->name),
             url         => "/check/".$check->site_task->task->id."/".$check->id,
             start       => $ctime->epoch * 1000,
             end         => $ctime->epoch * 1000,
@@ -369,7 +370,7 @@ sub checks
                 : 'check-due';
             push @calendar, {
                 id          => 'check'.$check->id,
-                title       => $check->name,
+                title       => encode_entities($check->name),
                 url         => "/check/".$check->id,
                 start       => _round_to_day($clone)->epoch * 1000,
                 end         => _round_to_day($clone)->epoch * 1000,
@@ -398,7 +399,7 @@ sub _cal_item
     my $title = $self->multiple_sites ? $item{name}." - ".$self->site->fullname : $item{name};
     my $t = {
         id        => $id,
-        title     => $title,
+        title     => encode_entities($title),
         url       => $url,
     };
 
