@@ -1374,7 +1374,7 @@ any ['get', 'post'] => '/task/:id' => require_login sub {
     my @sites = map { $_->site_id } $task->site_tasks->all;
     forwardHome(
         { danger => "You do not have permission for service item $id" } )
-            unless var('login')->is_admin || (!$task->global && var('login')->has_site(@sites));
+            unless var('login')->is_admin || !$id || (!$task->global && var('login')->has_site(@sites));
 
     if (body_parameters->get('delete'))
     {
