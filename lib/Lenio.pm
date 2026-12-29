@@ -773,6 +773,8 @@ any ['get', 'post'] => '/ticket/:id?' => require_login sub {
         my $site_id = query_parameters->get('site_id')
             ? int(query_parameters->get('site_id'))
             : session('site_id');
+        error __"You do not have access to this site"
+            unless var('login')->has_site($site_id);
         # If applicable, Prefill ticket fields with initial values based on task
         if ($task)
         {
@@ -913,7 +915,10 @@ any ['get', 'post'] => '/ticket/:id?' => require_login sub {
         $ticket->planned($planned);
         $ticket->provisional($provisional);
         $ticket->task_id($task && $task->id);
-        $ticket->site_id(body_parameters->get('site_id'));
+        my $site_id = body_parameters->get('site_id');
+        error __"You do not have access to this site"
+            unless var('login')->has_site($site_id);
+        $ticket->site_id($site_id);
 
         # A normal user cannot edit a ticket that has already been created,
         # unless it is related to a locally created task
