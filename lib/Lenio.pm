@@ -740,6 +740,11 @@ any ['get', 'post'] => '/ticket/:id?' => require_login sub {
     if (my $task_id = body_parameters->get('task_id') || query_parameters->get('task_id'))
     {
         $task = rset('Task')->find($task_id);
+        my $sid  = $task->site_task_local && $task->site_task_local->site_id; # site_id associated with local task
+        # See if the user has permission to view associated task for the
+        # purposes of ticketing
+        error __"You do not have access to this task"
+            unless var('login')->is_admin || (!$task->global && var('login')->has_site($sid));
     }
 
     # Attach to a parent? Only on creation
@@ -778,20 +783,14 @@ any ['get', 'post'] => '/ticket/:id?' => require_login sub {
         # If applicable, Prefill ticket fields with initial values based on task
         if ($task)
         {
-            my $sid  = $task->site_task_local && $task->site_task_local->site_id; # site_id associated with local task
-            # See if the user has permission to view associated task
-            if ( var('login')->is_admin
-                || (!$task->global && var('login')->has_site($sid))
-            ) {
-                $ticket = rset('Ticket')->new({
-                    name        => $task->name,
-                    description => $task->description,
-                    planned     => $date,
-                    actionee    => $task->global ? 'external' : 'local',
-                    task_id     => $task->id,
-                    site_id     => $site_id,
-                });
-            }
+            $ticket = rset('Ticket')->new({
+                name        => $task->name,
+                description => $task->description,
+                planned     => $date,
+                actionee    => $task->global ? 'external' : 'local',
+                task_id     => $task->id,
+                site_id     => $site_id,
+            });
         }
         else {
             $ticket = rset('Ticket')->new({
